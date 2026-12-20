@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Detector test bench</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; background: #111; color: #ddd; margin: 0; padding: 24px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p { color: #aaa; margin: 0 0 16px; max-width: 760px; }
+    #drop { border: 2px dashed #456; border-radius: 10px; padding: 28px; text-align: center; color: #9bd; margin-bottom: 18px; cursor: pointer; }
+    #drop.over { background: #1b2a33; }
+    label { margin-right: 16px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    td, th { border-bottom: 1px solid #2a2a2a; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 14px; }
+    th { color: #8ab; font-weight: 600; }
+    .pass { color: #7ee08f; font-weight: 700; }
+    .fail { color: #ff7b7b; font-weight: 700; }
+    .info { color: #9bd; }
+    code { color: #fd9; }
+    #summary { margin-top: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Detector test bench</h1>
+  <p>Drop the recordings here (or click to choose them). Each file is decoded and run through exactly the same detector the lock uses.
+    Files are judged by name: <code>D.m4a</code> should read as D; <code>C_low…</code> or <code>C_high…</code> as a C;
+    <code>…wrong…</code> must <em>not</em> read as the note in its name; <code>full_sequence…</code> must get through all 18 steps and open the lock.
+    Nothing is uploaded anywhere.</p>
+  <div>
+    <label><input type="radio" name="sr" value="48000" checked> decode at 48 kHz</label>
+    <label><input type="radio" name="sr" value="44100"> decode at 44.1 kHz</label>
+  </div>
+  <div id="drop">Drop audio files here, or click to choose</div>
+  <input type="file" id="pick" multiple accept="audio/*" hidden>
+  <div id="summary"></div>
+  <table>
+    <thead><tr><th>File</th><th>Result</th><th>What the detector heard</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script type="module" src="js/test.js"></script>
+</body>
+</html>

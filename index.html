@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Musical Lock</title>
+  <meta name="theme-color" content="#0d0a1c">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23140f2b%22 stroke=%22%23f3c76b%22 stroke-width=%226%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22%23f3c76b%22%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="rays" id="rays"></div>
+  <div class="vignette"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="flash" id="flash"></div>
+
+  <main>
+    <section id="intro" class="screen active" aria-labelledby="title">
+      <p class="eyebrow">A lock that listens</p>
+      <h1 id="title">The Musical Lock</h1>
+      <p class="lede">Eighteen notes open this lock. Play them on the recorder, in order, one at a time. Take as long as you like between notes. Only the order matters.</p>
+      <ul class="tips">
+        <li>Find a quiet spot and keep this screen near the recorder.</li>
+        <li>Blow gently, and start each note with a soft "doo" from your tongue.</li>
+        <li>Play a wrong note? No harm done. Just try that one again.</li>
+      </ul>
+      <button id="start" class="btn primary">Begin listening</button>
+      <p class="small" id="intro-msg"></p>
+      <button id="reopen" class="linkish" hidden>Already opened it? Show the clue again</button>
+    </section>
+
+    <section id="lock" class="screen" aria-label="The lock">
+      <div class="dial-wrap" id="dial-wrap">
+        <div class="dial" id="dial">
+          <div class="ring" id="ring"></div>
+          <div class="center">
+            <div class="heard" id="heard" aria-hidden="true">♪</div>
+            <div class="tuner" id="tuner"><div class="needle" id="needle"></div></div>
+            <div class="tuner-labels"><span>flat</span><span>sharp</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite">Play the first note.</p>
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <div class="controls" id="controls">
+        <button id="restart" class="btn ghost">Start again</button>
+      </div>
+    </section>
+
+    <section id="reveal" class="screen" aria-live="polite">
+      <h2 class="unlocked" id="unlocked" aria-label="Unlocked"></h2>
+      <div class="scroll" id="scroll">
+        <p class="label">Your next clue</p>
+        <div class="riddle" id="riddle"></div>
+      </div>
+      <div class="after" id="after">
+        <button id="replay" class="btn ghost">Hear the tune again</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="tap-overlay" hidden><button class="btn primary" id="tap-btn">Tap to turn the key</button></div>
+  <div id="debug" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

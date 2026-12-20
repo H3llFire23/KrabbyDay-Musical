@@ -12,7 +12,7 @@ const HINTS = [
   '<strong>Blow gently</strong>, like warming your hands on a cold day. Blowing hard makes the note jump.',
   '<strong>Press the pads of your fingers flat</strong> over every hole. Even a tiny gap changes the note.',
   '<strong>Check the fingering chart</strong> for this note, including the thumb hole at the back.',
-  'Start the note with a soft <strong>"doo"</strong>, as if whispering it into the recorder.',
+  'Start the note with a soft <strong>"doo"</strong>, as if whispering it.',
 ];
 
 const labelHTML = id => (id === 'C2' ? 'C<i class="hi-dot"></i>' : id);
@@ -256,7 +256,7 @@ function onWrong(j, expected) {
   s.querySelector('span').innerHTML = labelHTML(j.heard.id);
   s.classList.remove('wrong'); void s.offsetWidth; s.classList.add('wrong');
   setTimeout(() => { if (vault.position === i) { s.classList.remove('wrong'); s.querySelector('span').innerHTML = ''; } }, 1400);
-  setMessage(`Heard ${labelText(j.heard.id)}, but this one is ${expected}. Try that note again.`, 'bad');
+  setMessage(`Heard ${labelText(j.heard.id)}. That's not the next note. Try again.`, 'bad');
   if (misses[i] >= 2) ui.hint(HINTS[(misses[i] - 2) % HINTS.length]);
 }
 
